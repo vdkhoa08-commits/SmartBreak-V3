@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartBreak V3</title>
+  <link rel="icon" type="image/webp" href="/static/logo.webp?v=4.0">
+  <link rel="stylesheet" href="/static/fonts.css?v=1.0">
+  <link rel="stylesheet" href="/static/style.css?v=4.3">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-i18n="skipToMain">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary sidebar">
+      <div class="brand">
+        <img src="/static/logo.webp?v=4.0" class="brand-logo-icon" width="52" height="40" alt="SmartBreak logo">
+        <div class="brand-wordmark">
+          <div class="brand-title-row">
+            <span class="brand-name">SmartBreak</span>
+            <span class="brand-ver">V3</span>
+          </div>
+          <span class="brand-sub" data-i18n="brandSub">Posture &amp; Active Break</span>
+        </div>
+      </div>
+
+      <div class="nav-label" data-i18n="navGroup">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview" data-view="overview">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="navOverview">Overview</span>
+        </a>
+        <a class="nav-item" href="#analytics" data-view="analytics">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span data-i18n="navAnalytics">Motion Analytics</span>
+        </a>
+        <a class="nav-item" href="#history" data-view="history">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i18n="navHistory">Break History</span>
+        </a>
+        <a class="nav-item" href="#dataset" data-view="dataset">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+          <span data-i18n="navDataset">Dataset &amp; ML Lab</span>
+        </a>
+        <a class="nav-item" href="#settings" data-view="settings">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="navSettings">Settings &amp; Policy</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="device-mini">
+          <span class="dot" id="sideDot" aria-hidden="true"></span>
+          <div>
+            <b data-i18n="deviceTelemetry">DEVICE TELEMETRY</b>
+            <small id="sideConnection" data-i18n="waitingDevice">Waiting for device</small>
+          </div>
+        </div>
+        <small class="muted">SmartBreak V3 · 50 Hz IMU</small>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <img src="/static/logo.webp?v=4.0" width="48" height="36" alt="SmartBreak logo" style="object-fit:contain;filter:drop-shadow(0 2px 6px rgba(52,211,153,0.35));">
+            <span class="brand-name">SmartBreak</span>
+            <span class="brand-ver">V3</span>
+          </div>
+          <div class="eyebrow" id="viewEyebrow">POSTURE / OVERVIEW</div>
+          <h1 id="viewTitle">Posture &amp; Break Monitor</h1>
+          <p class="muted" id="viewSubtitle">Real-time posture tracking, ergonomic break reminders, and recovery progress</p>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="button button-ghost icon-btn" id="langToggle" aria-label="Switch language">EN</button>
+          <button type="button" class="button button-ghost icon-btn" id="themeToggle" aria-label="Toggle color theme">Theme: Dark</button>
+          <button type="button" class="button button-ghost icon-btn" id="adminLogoutBtn" data-i18n="adminLogoutBtn" aria-label="Logout Admin" title="Lock and sign out of Admin">Sign out</button>
+          <span class="status-pill" id="connectionPill" role="status"><i class="dot" aria-hidden="true"></i> <span id="connectionText">DISCONNECTED</span></span>
+          <span class="clock" id="clock" aria-label="Current time">--:--:--</span>
+        </div>
+      </header>
+
+      <!-- Onboarding / Calibration Banner -->
+      <div class="banner warning-banner" id="calibBanner" role="region" aria-label="Setup notice">
+        <span id="calibBannerText">No active sensor calibration or model yet. Connect ESP32 in ML Lab, or start the Showcase Demo Simulator below.</span>
+        <div class="banner-actions">
+          <button type="button" class="button button-secondary small" id="bannerGoLabBtn" data-i18n="openMlLab">Open ML Lab</button>
+          <button type="button" class="button button-primary small" id="bannerStartDemoBtn" data-i18n="startDemoBtn">Start Demo Simulator</button>
+        </div>
+      </div>
+
+      <!-- Default Admin Password Security Warning -->
+      <div class="banner security-banner" id="defaultPwdBanner" role="region" aria-label="Security notice">
+        <span id="defaultPwdBannerText" data-i18n="defaultPwdWarn">Security notice: Admin portal is still using the default password (admin123). Change it in Settings before public showcase.</span>
+        <div class="banner-actions">
+          <button type="button" class="button button-secondary small" id="bannerChangePwdBtn" data-i18n="changePwdNowBtn">Change Password</button>
+          <button type="button" class="button button-ghost small" id="bannerDismissPwdBtn" aria-label="Dismiss">&times;</button>
+        </div>
+      </div>
+
+      <!-- Passive Break Alert Banner (when enforcement == passive_banner or Level 1/2 active) -->
+      <div class="banner alert-banner" id="passiveAlertBanner" role="alert">
+        <div class="alert-banner-info">
+          <strong id="passiveAlertTitle">Break Reminder Active</strong>
+          <span id="passiveAlertDesc">Stand up and complete your active recovery goal to reset your sitting timer.</span>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="button button-secondary small" id="bannerSnoozeBtn" data-i18n="snoozeAction">Snooze</button>
+        </div>
+      </div>
+
+      <!-- ============ VIEW 1: OVERVIEW ============ -->
+      <section class="view active" id="view-overview" aria-label="Overview">
+        <!-- Showcase & Demo Studio Bar -->
+        <section class="panel demo-bar" aria-label="Showcase Demo Studio">
+          <div class="demo-bar-head">
+            <div>
+              <h2 data-i18n="demoTitle">Showcase &amp; Simulator Studio</h2>
+              <p class="muted" id="demoStatusDesc" data-i18n="demoDescInactive">Test the real 51-feature ML pipeline and break policies without physical ESP32 hardware.</p>
+            </div>
+            <div class="demo-primary-btns">
+              <button type="button" class="button button-secondary" id="demoShowcasePresetBtn" data-i18n="applyShowcaseBtn">10/15/20s Preset</button>
+              <button type="button" class="button button-primary" id="demoToggleBtn" data-i18n="startDemoBtn">Start Demo Simulator</button>
+            </div>
+          </div>
+          <div class="demo-controls" id="demoControls" hidden>
+            <div class="demo-group">
+              <span class="demo-group-label" data-i18n="demoPostureLabel">Posture:</span>
+              <button type="button" class="button button-secondary small demo-posture-btn" data-demo-posture="SITTING">SITTING</button>
+              <button type="button" class="button button-secondary small demo-posture-btn" data-demo-posture="STANDING">STANDING</button>
+              <button type="button" class="button button-secondary small demo-posture-btn" data-demo-posture="WALKING">WALKING</button>
+              <button type="button" class="button button-secondary small demo-posture-btn" data-demo-posture="NOT_WORN">NOT_WORN</button>
+            </div>
+            <div class="demo-group">
+              <span class="demo-group-label" data-i18n="demoTimeLabel">Time &amp; Steps:</span>
+              <button type="button" class="button button-secondary small" id="demoAdv10Btn">+10s</button>
+              <button type="button" class="button button-secondary small" id="demoJumpL1Btn">L1</button>
+              <button type="button" class="button button-secondary small" id="demoJumpL2Btn">L2</button>
+              <button type="button" class="button button-secondary small" id="demoJumpL3Btn">L3</button>
+              <button type="button" class="button button-secondary small" id="demoAddStepBtn" data-i18n="demoAddStep">+1 Step</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Posture Hero + 3 Operational Metric Cards -->
+        <section class="overview-metrics">
+          <article class="metric-card posture-hero-card">
+            <div class="metric-head">
+              <span data-i18n="cardPosture">CURRENT POSTURE</span>
+              <span id="inferenceModeTag" class="inline-tag">STANDBY</span>
+            </div>
+            <div class="activity-value" id="activity">UNKNOWN</div>
+            <div class="metric-sub" id="confidence">Waiting for sensor telemetry</div>
+            <div class="policy-note" id="notWornNote"></div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-head">
+              <span data-i18n="cardSitting">CONTINUOUS SITTING</span>
+              <span id="activeProfileTag" class="inline-tag">OFFICE</span>
+            </div>
+            <div class="metric-value" id="sittingTime">00:00:00</div>
+            <div class="progress-track compact" aria-hidden="true"><div id="sittingProgress"></div></div>
+            <div class="metric-sub" id="sittingThresholds">Thresholds: L1 30m · L2 45m · L3 60m</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-head">
+              <span data-i18n="cardSteps">STEPS TODAY</span>
+              <span class="inline-tag" id="stepsGoalTag">GOAL 60s</span>
+            </div>
+            <div class="metric-value" id="steps">0</div>
+            <div class="metric-sub" id="stepsSub">Recovery: 0 / 60s · 0 steps</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-head">
+              <span data-i18n="cardAlert">ALERT STATUS</span>
+              <span class="inline-tag" id="enforcementTag">GENTLE</span>
+            </div>
+            <div class="metric-value" id="alertLevel">LEVEL 0</div>
+            <div class="metric-sub" id="alertText">System normal</div>
+          </article>
+        </section>
+
+        <!-- Main Workspace Grid: Live Chart + Coaching & Quick Policy -->
+        <section class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="chartMotionTitle">Live motion intensity: acceleration magnitude (last 10 s)</h2>
+                <p class="muted" id="chartMotionSub">25 Hz decimated stream from 50 Hz IMU</p>
+              </div>
+              <div class="live-meta-group">
+                <span class="perf-pill" id="telemetryPerfPill">-- Hz &middot; RF -- ms</span>
+                <span class="live-tag" id="chartLiveTag">LIVE</span>
+              </div>
+            </div>
+            <canvas id="motionChart" height="200" aria-label="Live acceleration magnitude chart"></canvas>
+            <div class="chart-legend">
+              <span><i class="legend-swatch" aria-hidden="true"></i> <span data-i18n="chartAccLegend">Acceleration magnitude (m/s²)</span></span>
+              <span id="sensorReadout">Acc: -- · Gyro: --</span>
+            </div>
+          </article>
+
+          <article class="panel coaching-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="coachingTitle">Break coaching &amp; actions</h2>
+                <p class="muted" data-i18n="coachingSub">Ergonomic guidance and quick break controls</p>
+              </div>
+            </div>
+
+            <div class="coaching-box" id="coachingBox">
+              <strong id="coachingHeadline">Ready to monitor</strong>
+              <p id="coachingTip">Connect your ESP32 or start Demo Mode to track sitting intervals and receive active break reminders.</p>
+            </div>
+
+            <div class="quick-policy-row">
+              <label for="quickProfileSelect" data-i18n="quickProfileLabel">Active Alert Profile</label>
+              <select id="quickProfileSelect" class="form-control">
+                <option value="standard_office" data-i18n="profStandardOffice">Standard Office (30 / 45 / 60 min)</option>
+                <option value="pomodoro" data-i18n="profPomodoro">Pomodoro Ergonomic (20 / 25 / 30 min)</option>
+                <option value="strict_focus" data-i18n="profStrictFocus">Strict Focus Lockdown (25 / 35 / 45 min)</option>
+                <option value="showcase_demo" data-i18n="profShowcaseDemo">Showcase / Bench Demo (10 / 15 / 20 s)</option>
+                <option value="custom" data-i18n="profCustom">Custom Policy</option>
+              </select>
+            </div>
+
+            <div class="action-btn-grid">
+              <button type="button" class="button button-secondary" id="quickSnoozeBtn" data-i18n="snoozeAction">Snooze</button>
+              <button type="button" class="button button-danger" id="resetBtn" data-i18n="resetTimerBtn">Reset Timer (Admin)</button>
+            </div>
+            <p class="tiny muted" id="quickPolicyHint">NOT_WORN pauses the sitting timer so placing the sensor on your desk never triggers false alerts.</p>
+          </article>
+        </section>
+      </section>
+
+      <!-- ============ VIEW 2: ANALYTICS ============ -->
+      <section class="view" id="view-analytics" aria-label="Motion Analytics">
+        <section class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="accChartTitle">Acceleration magnitude over last 10 s</h2>
+                <p class="muted">m/s² · 25 Hz</p>
+              </div>
+              <span class="live-tag" id="accNow">--</span>
+            </div>
+            <canvas id="accChart" height="190" aria-label="Acceleration magnitude chart"></canvas>
+
+            <div class="panel-heading spaced">
+              <div>
+                <h2 data-i18n="gyroChartTitle">Gyroscope rotational speed over last 10 s</h2>
+                <p class="muted">°/s · 25 Hz</p>
+              </div>
+              <span class="live-tag" id="gyroNow">--</span>
+            </div>
+            <canvas id="gyroChart" height="190" aria-label="Gyroscope magnitude chart"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="classifierTitle">Classifier output</h2>
+                <p class="muted" data-i18n="classifierSub">Latest 2-second sliding window</p>
+              </div>
+              <span class="model-badge" id="rawBadge">--</span>
+            </div>
+            <div id="probBars"></div>
+
+            <!-- Live 2D Thigh-Tilt Inclinometer -->
+            <div class="tilt-gauge-card" aria-label="Live thigh-tilt inclinometer">
+              <svg class="tilt-gauge-svg" viewBox="0 0 240 128" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="232" height="120" rx="8" fill="none" stroke="var(--border-subtle)" stroke-width="1"/>
+                <!-- Vertical 0 deg gravity reference -->
+                <line x1="46" y1="108" x2="46" y2="20" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <text x="46" y="16" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">0&deg; g</text>
+                <!-- STAND sector (<20 deg): radius 82 from (46,108) -->
+                <path d="M 46 108 L 46 26 A 82 82 0 0 1 74 31 Z" fill="rgba(46, 229, 157, 0.14)" stroke="var(--status-standing)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                <text x="82" y="29" fill="var(--status-standing)" font-size="9" font-weight="700" font-family="var(--font-mono)">STAND &lt;20&deg;</text>
+                <!-- SIT sector (65-105 deg): radius 82 from (46,108) -->
+                <path d="M 46 108 L 120 73 A 82 82 0 0 1 125 124 L 46 108 Z" fill="rgba(251, 191, 36, 0.14)" stroke="var(--status-sitting)" stroke-width="0.9" stroke-dasharray="3 2"/>
+                <text x="150" y="96" fill="var(--status-sitting)" font-size="9" font-weight="700" font-family="var(--font-mono)">SIT 65-105&deg;</text>
+                <!-- Live Thigh Vector Needle -->
+                <line id="tiltNeedleLine" x1="46" y1="108" x2="46" y2="30" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+                <circle id="tiltNeedleTip" cx="46" cy="30" r="4.5" fill="var(--accent)"/>
+                <circle cx="46" cy="108" r="4.5" fill="var(--text)"/>
+              </svg>
+              <div class="tilt-gauge-readout">
+                <span class="tilt-gauge-label" data-i18n="tiltGaugeLabel">Live Thigh-Tilt</span>
+                <strong class="tilt-gauge-val" id="tiltGaugeAngle">--&deg;</strong>
+                <span class="proof-pill" id="tiltGaugeZone">STANDBY</span>
+              </div>
+            </div>
+
+            <div class="hardware-row"><span data-i18n="anStable">Stable activity (effective)</span><b id="stableAct">--</b></div>
+            <div class="hardware-row"><span data-i18n="anInfMode">Inference source</span><b id="anInfModeVal">--</b></div>
+            <div class="hardware-row"><span data-i18n="anPitchRoll">Pitch / Roll</span><b id="pitchRoll">--</b></div>
+            <div class="hardware-row"><span data-i18n="anTilt">Tilt vs. standing reference</span><b id="tiltRef">--</b></div>
+            <div class="hardware-row"><span data-i18n="anStepsLap">Steps detected (server)</span><b id="stepsDetected">0</b></div>
+            <div class="hardware-row"><span data-i18n="anStepsReset">Recovery progress</span><b id="stepsSinceReset">0 / 60s</b></div>
+
+            <div class="signal-proof-box" aria-label="Live signal proof and anti-cheat telemetry">
+              <div class="signal-proof-head">
+                <span data-i18n="signalProofTitle">DSP &amp; Anti-Cheat Guard</span>
+                <b id="gaitBandVal">0% · -- Hz</b>
+              </div>
+              <div class="prob-track" title="rFFT energy ratio in 0.5–3.0 Hz gait band">
+                <div id="gaitBandFill" style="width:0%;background:var(--status-walking)"></div>
+              </div>
+              <div class="signal-proof-pills">
+                <span class="proof-pill" id="vibeGuardBadge">Vibe Guard: STANDBY</span>
+                <span class="proof-pill" id="sitGraceBadge">Sit Grace: 5s READY</span>
+              </div>
+            </div>
+
+            <p class="tiny muted" data-i18n="anNote">Sitting typically tilts 30–100 degrees from the calibrated standing vector. Steps are held until posture transitions out of SITTING/NOT_WORN.</p>
+          </article>
+        </section>
+      </section>
+
+      <!-- ============ VIEW 3: HISTORY ============ -->
+      <section class="view" id="view-history" aria-label="Break History">
+        <section class="metric-grid five-cols">
+          <article class="metric-card"><div class="metric-head" data-i18n="histSitting">SITTING TODAY</div><div class="metric-value" id="hSitting">--</div><div class="metric-sub" data-i18n="histSub">From event log</div></article>
+          <article class="metric-card"><div class="metric-head" data-i18n="histStanding">STANDING TODAY</div><div class="metric-value" id="hStanding">--</div><div class="metric-sub" data-i18n="histSub">From event log</div></article>
+          <article class="metric-card"><div class="metric-head" data-i18n="histWalking">WALKING TODAY</div><div class="metric-value" id="hWalking">--</div><div class="metric-sub" data-i18n="histSub">From event log</div></article>
+          <article class="metric-card"><div class="metric-head" data-i18n="histNotWorn">NOT WORN TODAY</div><div class="metric-value" id="hNotWorn">--</div><div class="metric-sub" data-i18n="histSub">Off-body paused time</div></article>
+          <article class="metric-card"><div class="metric-head" data-i18n="histBreaks">BREAKS TODAY</div><div class="metric-value" id="hBreaks">--</div><div class="metric-sub" id="hAlerts">--</div></article>
+        </section>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2 data-i18n="eventLogTitle">Activity &amp; alert event log</h2>
+              <p class="muted">DATA/activity_log.csv · latest 200 events</p>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="button button-secondary" id="exportHistoryBtn" data-i18n="exportCsvBtn">Export CSV</button>
+              <button type="button" class="button button-secondary" id="refreshHistory" data-i18n="refreshBtn">Refresh</button>
+            </div>
+          </div>
+          <div class="state-banner" id="historyStateMsg" hidden></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="colTime">Time</th>
+                  <th data-i18n="colEvent">Event</th>
+                  <th data-i18n="colDetail">Detail</th>
+                  <th data-i18n="colActivity">Activity</th>
+                  <th data-i18n="colSitting">Sitting</th>
+                  <th data-i18n="colSteps">Steps</th>
+                  <th data-i18n="colAlert">Alert</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ VIEW 4: DATASET & ML LAB ============ -->
+      <section class="view" id="view-dataset" aria-label="Dataset and ML Lab">
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="mlCollectTitle">Sensor calibration &amp; data collection</h2>
+                <p class="muted" data-i18n="mlCollectSub">Record labelled IMU sessions on physical ESP32 hardware</p>
+              </div>
+              <span class="collect-indicator" id="collectIndicator">IDLE</span>
+            </div>
+
+            <div class="state-banner" id="demoIsolationBanner" hidden data-i18n="demoIsolationNotice">
+              Demo Simulator is active. Dataset recording and calibration are locked to prevent polluting real training data.
+            </div>
+
+            <button type="button" class="button button-secondary full" id="calibrateBtn" data-i18n="calibrateBtn">Calibrate standing reference (stand still 2 s)</button>
+
+            <div class="label-buttons">
+              <button type="button" class="label-btn standing" data-label="STANDING"><b>STANDING</b><small data-i18n="lblStanding">Stand still naturally</small></button>
+              <button type="button" class="label-btn sitting" data-label="SITTING"><b>SITTING</b><small data-i18n="lblSitting">Sit in normal posture</small></button>
+              <button type="button" class="label-btn walking" data-label="WALKING"><b>WALKING</b><small data-i18n="lblWalking">Walk at varied pace</small></button>
+              <button type="button" class="label-btn not-worn" data-label="NOT_WORN"><b>NOT WORN</b><small data-i18n="lblNotWorn">Off-body / on desk</small></button>
+            </div>
+            <button type="button" class="button button-secondary full spaced-top" id="stopCollection" data-i18n="stopCollectBtn">Stop data collection</button>
+            <p class="tiny muted" data-i18n="collectNote">3 required classes (STANDING, SITTING, WALKING) + optional NOT_WORN. Windows are 2 s with 1 s hop; the first window saves 2 s after starting.</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="mlModelTitle">ML model &amp; ESP32 hardware</h2>
+                <p class="muted" data-i18n="mlModelSub">RandomForest recognition and device telemetry</p>
+              </div>
+              <span class="model-badge" id="modelBadge">NO MODEL</span>
+            </div>
+            <div class="model-status">
+              <div>
+                <b id="modelTitle">Collect training data</b>
+                <small id="modelMessage">A trained model is required for full activity prediction (rule fallback available).</small>
+              </div>
+            </div>
+            <div class="progress-row"><span data-i18n="trainingWindows">Training windows</span><b id="trainingRows">0</b></div>
+            <div class="progress-track"><div id="trainingProgress"></div></div>
+            <button type="button" class="button button-primary full" id="trainBtn" data-i18n="trainBtn">Train / Update ML Model</button>
+            <p class="tiny muted" id="modelInfo">Collect 3 required classes (STANDING, SITTING, WALKING) + optional NOT_WORN (>= 2 sessions each) before training.</p>
+
+            <div class="hardware-block">
+              <div class="hardware-row"><span>Transport</span><b id="transportTag">USB SERIAL</b></div>
+              <div class="hardware-row"><span>MPU6050</span><b id="mpuStatus">Waiting</b></div>
+              <div class="hardware-row"><span data-i18n="hwCalibration">Calibration</span><b id="calibStatus">Not calibrated</b></div>
+              <div class="hardware-row"><span>Alert LED / Vibe · GPIO4</span><b id="vibeStatus">Off</b></div>
+              <div class="hardware-row"><span>LCD &amp; Buzzer · GPIO5/18</span><b data-i18n="hwEspControlled">ESP32 controlled</b></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="dsSessionsTitle">Recording sessions</h2>
+                <p class="muted">DATA/training_features.csv</p>
+              </div>
+              <span class="model-badge" id="dsTotal">0 rows</span>
+            </div>
+            <div class="count-chips" id="dsCounts"></div>
+            <div class="state-banner" id="datasetStateMsg" hidden></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colSession">Session</th>
+                    <th data-i18n="colLabel">Label</th>
+                    <th data-i18n="colWindows">Windows</th>
+                    <th data-i18n="colStarted">Started</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="sessionBody"></tbody>
+              </table>
+            </div>
+            <div class="control-row">
+              <button type="button" class="button button-danger" id="clearDataset" data-i18n="clearDsBtn">Clear dataset (backup kept)</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="trainReportTitle">Training report</h2>
+                <p class="muted" data-i18n="trainReportSub">Session-grouped StratifiedGroupKFold evaluation</p>
+              </div>
+              <button type="button" class="button button-primary" id="trainBtn2" data-i18n="trainShortBtn">Train</button>
+            </div>
+            <div class="ml-diag-wrap" id="mlDiagWrap">
+              <div class="ml-diag-meta" id="mlDiagMeta">Loading model diagnostics...</div>
+              <div class="ml-diag-grid">
+                <div class="ml-diag-card">
+                  <div class="ml-diag-title" data-i18n="cmTitle">4&times;4 Confusion Matrix</div>
+                  <div id="mlConfusionGrid" class="cm-host"></div>
+                </div>
+                <div class="ml-diag-card">
+                  <div class="ml-diag-title" data-i18n="fiTitle">Top-8 Feature Importance</div>
+                  <div id="mlFeatureBars" class="fi-host"></div>
+                </div>
+              </div>
+              <div class="ml-per-class" id="mlPerClassStrip"></div>
+            </div>
+            <details class="raw-report-details">
+              <summary data-i18n="rawReportSummary">Raw training log</summary>
+              <pre class="report" id="trainOutput">No training run yet in this browser session.</pre>
+            </details>
+          </article>
+        </section>
+      </section>
+
+      <!-- ============ VIEW 5: SETTINGS & POLICY ============ -->
+      <section class="view" id="view-settings" aria-label="Settings and Policy">
+        <section class="content-grid equal-cols">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="setPolicyTitle">Alert policy &amp; thresholds</h2>
+                <p class="muted" data-i18n="setPolicySub">Persisted in DATA/settings.json across server restarts</p>
+              </div>
+            </div>
+
+            <form id="settingsForm" class="settings-form">
+              <div class="form-field">
+                <label for="setProfile" data-i18n="setProfileLabel">Policy Profile</label>
+                <select id="setProfile" class="form-control">
+                  <option value="standard_office" data-i18n="profStandardOffice">Standard Office (30 / 45 / 60 min)</option>
+                  <option value="pomodoro" data-i18n="profPomodoro">Pomodoro Ergonomic (20 / 25 / 30 min)</option>
+                  <option value="strict_focus" data-i18n="profStrictFocus">Strict Focus Lockdown (25 / 35 / 45 min)</option>
+                  <option value="showcase_demo" data-i18n="profShowcaseDemo">Showcase / Bench Demo (10 / 15 / 20 s)</option>
+                  <option value="custom" data-i18n="profCustom">Custom Policy</option>
+                </select>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="form-field">
+                  <label for="setLvl1" data-i18n="setLvl1Label">Level 1 (sec)</label>
+                  <input type="number" id="setLvl1" class="form-control" min="5" max="14400" required>
+                </div>
+                <div class="form-field">
+                  <label for="setLvl2" data-i18n="setLvl2Label">Level 2 (sec)</label>
+                  <input type="number" id="setLvl2" class="form-control" min="6" max="14400" required>
+                </div>
+                <div class="form-field">
+                  <label for="setLvl3" data-i18n="setLvl3Label">Level 3 (sec)</label>
+                  <input type="number" id="setLvl3" class="form-control" min="7" max="14400" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="setEnforcement" data-i18n="setEnforcementLabel">Level 3 Enforcement</label>
+                  <select id="setEnforcement" class="form-control">
+                    <option value="gentle_modal" data-i18n="enfGentleModal">Gentle Break Modal (Recommended)</option>
+                    <option value="lockdown" data-i18n="enfLockdown">Strict Focus Lockdown</option>
+                    <option value="passive_banner" data-i18n="enfPassiveBanner">Passive Top Banner Only</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="setMaxSnoozes" data-i18n="setMaxSnoozesLabel">Max Snoozes / Cycle</label>
+                  <input type="number" id="setMaxSnoozes" class="form-control" min="0" max="5" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="setSnoozeMin" data-i18n="setSnoozeLabel">Snooze Duration (1–15 min)</label>
+                  <input type="number" id="setSnoozeMin" class="form-control" min="1" max="15" required>
+                </div>
+                <div class="form-field">
+                  <label for="setLvl1BreakSec" data-i18n="setLvl1BreakLabel">Level 1 Stand/Move (sec)</label>
+                  <input type="number" id="setLvl1BreakSec" class="form-control" min="3" max="600" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="setLvl2BreakSec" data-i18n="setLvl2BreakLabel">Level 2 Move Duration (sec)</label>
+                  <input type="number" id="setLvl2BreakSec" class="form-control" min="3" max="600" required>
+                </div>
+                <div class="form-field">
+                  <label for="setLvl2BreakSteps" data-i18n="setLvl2StepsLabel">Level 2 Required Steps</label>
+                  <input type="number" id="setLvl2BreakSteps" class="form-control" min="0" max="200" required>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="setLvl3BreakSec" data-i18n="setLvl3BreakLabel">Level 3 Recovery Duration (sec)</label>
+                  <input type="number" id="setLvl3BreakSec" class="form-control" min="3" max="600" required>
+                </div>
+                <div class="form-field">
+                  <label for="setLvl3BreakSteps" data-i18n="setLvl3StepsLabel">Level 3 Required Steps</label>
+                  <input type="number" id="setLvl3BreakSteps" class="form-control" min="0" max="200" required>
+                </div>
+              </div>
+
+              <div class="checkbox-list">
+                <label class="checkbox-row" for="setPauseNotWorn">
+                  <input type="checkbox" id="setPauseNotWorn">
+                  <span data-i18n="setPauseNotWornLabel">Pause sitting timer when NOT_WORN (prevents false alerts on desk)</span>
+                </label>
+                <label class="checkbox-row" for="setSoundEnabled">
+                  <input type="checkbox" id="setSoundEnabled">
+                  <span data-i18n="setSoundLabel">Enable Web Audio break chimes / alert tones</span>
+                </label>
+                <label class="checkbox-row" for="setHwSync">
+                  <input type="checkbox" id="setHwSync">
+                  <span data-i18n="setHwSyncLabel">Sync server policy alerts to ESP32 buzzer &amp; alert LED</span>
+                </label>
+                <label class="checkbox-row" for="setRuleFallback">
+                  <input type="checkbox" id="setRuleFallback">
+                  <span data-i18n="setRuleFallbackLabel">Use rule-based tilt fallback if no ML model is trained yet</span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-primary" id="saveSettingsBtn" data-i18n="saveSettingsBtn">Save Policy Settings</button>
+                <button type="button" class="button button-secondary" id="testAudioAlarmBtn" data-i18n="testAudioAlarmBtn" title="Test còi cứu hộ 100% âm lượng kể cả khi laptop đang tắt tiếng">Thử còi khẩn cấp (100% loa laptop)</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2 data-i18n="setTransportTitle">Hardware transport &amp; security</h2>
+                <p class="muted" data-i18n="setTransportSub">Hot-switch connection without restarting the server</p>
+              </div>
+            </div>
+
+            <form id="transportForm" class="settings-form">
+              <div class="form-field">
+                <label for="txKind" data-i18n="txKindLabel">Telemetry Source</label>
+                <select id="txKind" class="form-control">
+                  <option value="serial" data-i18n="txSerialOpt">USB Serial (115200 baud)</option>
+                  <option value="udp" data-i18n="txUdpOpt">Wi-Fi UDP</option>
+                  <option value="demo" data-i18n="txDemoOpt">Showcase Demo Simulator</option>
+                </select>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="txSerialPort" data-i18n="txSerialLabel">Serial COM Port</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="txSerialPort" class="form-control" placeholder="COM3" value="COM3">
+                    <button type="button" class="button button-secondary small" id="scanPortsBtn" data-i18n="scanPortsBtn">Scan</button>
+                  </div>
+                  <select id="txPortList" class="form-control spaced-top-sm" aria-label="Detected serial ports">
+                    <option value="" data-i18n="txPortPlaceholder">-- Select detected port --</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="txUdpPort" data-i18n="txUdpLabel">UDP Listen Port</label>
+                  <input type="number" id="txUdpPort" class="form-control" min="1" max="65535" value="5005">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-secondary" id="applyTransportBtn" data-i18n="applyTxBtn">Apply Transport</button>
+              </div>
+            </form>
+
+            <hr class="section-divider">
+
+            <form id="adminSecurityForm" class="settings-form">
+              <h3 class="sub-heading" data-i18n="adminSecTitle">Optional Reset PIN Protection</h3>
+              <p class="tiny muted" data-i18n="adminSecDesc">Disabled by default. When enabled, manual timer resets verify your PIN on the server.</p>
+
+              <label class="checkbox-row" for="setAdminPinEnabled">
+                <input type="checkbox" id="setAdminPinEnabled">
+                <span data-i18n="setAdminPinEnableLabel">Require server-verified Admin PIN for manual Reset</span>
+              </label>
+
+              <div class="form-field">
+                <label for="setAdminPinValue" data-i18n="setAdminPinLabel">New Admin PIN (4-16 chars, leave blank to keep existing)</label>
+                <input type="password" id="setAdminPinValue" class="form-control" minlength="4" maxlength="16" autocomplete="new-password" placeholder="Set PIN">
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-secondary" id="saveSecurityBtn" data-i18n="saveSecurityBtn">Update PIN Settings</button>
+              </div>
+            </form>
+
+            <hr class="section-divider">
+
+            <form id="adminPasswordForm" class="settings-form">
+              <h3 class="sub-heading">Mật khẩu Đăng nhập Trang Quản trị (/admin)</h3>
+              <p class="tiny muted">Đổi mật khẩu định kỳ hoặc thiết lập biến môi trường <code>SB_ADMIN_PASSWORD</code> để bảo vệ trang Quản trị.</p>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="curAdminPassword">Mật khẩu hiện tại</label>
+                  <input type="password" id="curAdminPassword" class="form-control" autocomplete="current-password" placeholder="Nhập mật khẩu cũ" required>
+                </div>
+                <div class="form-field">
+                  <label for="newAdminPassword">Mật khẩu mới (tối thiểu 4 ký tự)</label>
+                  <input type="password" id="newAdminPassword" class="form-control" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Nhập mật khẩu mới" required>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button button-secondary" id="changeAdminPasswordBtn">Đổi Mật khẩu Quản trị</button>
+              </div>
+            </form>
+          </article>
+        </section>
+      </section>
+
+      <footer>
+        <span>SMARTBREAK V3</span>
+        <span data-i18n="footerMeta">Local IMU inference · Serial / UDP / Demo Simulator · Policy Engine</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation (visible <= 768px) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-item active" href="#overview" data-view="overview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="mobOverview">Home</span>
+    </a>
+    <a class="mobile-nav-item" href="#analytics" data-view="analytics">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      <span data-i18n="mobAnalytics">Motion</span>
+    </a>
+    <a class="mobile-nav-item" href="#history" data-view="history">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span data-i18n="mobHistory">History</span>
+    </a>
+    <a class="mobile-nav-item" href="#dataset" data-view="dataset">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+      <span data-i18n="mobDataset">ML Lab</span>
+    </a>
+    <a class="mobile-nav-item" href="#settings" data-view="settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="mobSettings">Settings</span>
+    </a>
+  </nav>
+
+  <!-- ================= LEVEL 3 BREAK / LOCKDOWN MODAL DIALOG ================= -->
+  <div id="lockoutOverlay" class="lockout-overlay" role="dialog" aria-modal="true" aria-labelledby="lockoutTitle" aria-hidden="true">
+    <div class="lockout-content">
+      <div class="lockout-topbar">
+        <div class="lockout-beacon">
+          <span class="beacon-dot" aria-hidden="true"></span>
+          <span id="lockoutBadgeText">LEVEL 3 BREAK REMINDER</span>
+        </div>
+        <div class="lockout-topbar-actions">
+          <button class="lockout-tool-btn" id="lockoutFullscreenBtn" type="button" hidden data-i18n="fullscreenBtn">Fullscreen</button>
+          <button class="lockout-tool-btn" id="lockoutMuteBtn" type="button">
+            <span id="muteText">Sound: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="lockout-title" id="lockoutTitle">Time for an Active Break</h2>
+      <p class="lockout-desc" id="lockoutDesc">
+        You have reached your continuous sitting limit. Stand up and complete your physical recovery goal to unlock automatically.
+      </p>
+
+      <div class="lockout-gauge-card">
+        <div class="lockout-ring-wrapper">
+          <svg class="lockout-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="ring-bg" cx="90" cy="90" r="76"></circle>
+            <circle class="ring-fg" id="lockoutRingProgress" cx="90" cy="90" r="76" stroke-dasharray="477.5" stroke-dashoffset="477.5"></circle>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-count" id="lockoutStepCount">0s</div>
+            <div class="ring-target" id="lockoutStepTarget">/ 120s</div>
+          </div>
+        </div>
+
+        <div class="lockout-posture-pill" id="lockoutPosture">
+          <span id="lockoutPostureText">SITTING: STAND UP TO AUTO-MUTE &amp; RECOVER</span>
+        </div>
+
+        <div class="lockout-grace-bar" id="lockoutGraceBanner" hidden>
+          <span id="lockoutGraceText">Seated early! Stand up within 5s to keep recovery progress.</span>
+          <div class="lockout-grace-track" aria-hidden="true">
+            <div class="lockout-grace-fill" id="lockoutGraceFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SERVER-VERIFIED ADMIN PIN MODAL ================= -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" aria-hidden="true">
+    <div class="modal-card admin-modal-card">
+      <div class="modal-header">
+        <div class="modal-badge" id="adminModalTitle" data-i18n="adminModalTitle">Admin PIN Verification</div>
+      </div>
+      <p class="admin-modal-desc" data-i18n="adminModalDesc">Enter your configured Admin PIN to reset the sitting timer.</p>
+      <div class="form-field">
+        <label for="adminPinInput" data-i18n="adminPinLabel">Admin PIN</label>
+        <input type="password" id="adminPinInput" class="form-control" maxlength="16" autocomplete="current-password">
+      </div>
+      <div class="admin-error-text" id="adminPinError" role="alert"></div>
+      <div class="modal-footer">
+        <button class="button button-secondary" id="closeAdminBtn" type="button" data-i18n="cancelBtn">Cancel</button>
+        <button class="button button-primary" id="confirmAdminBtn" type="button" data-i18n="unlockBtn">Verify &amp; Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/dashboard.js?v=4.3"></script>
+</body>
+</html>

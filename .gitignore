@@ -1,0 +1,72 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Tool Folders
+.idea/
+.vscode/
+.gemini/
+*.sublime-workspace
+*.sublime-project
+
+# Binary Executables & Large Files
+cloudflared.exe
+*.exe
+*.dll
+*.so
+
+# Sensitive Data, Wi-Fi Credentials & Personal Runtime Logs
+**/secrets.h
+secrets.h
+DATA/users.json
+DATA/user_sessions.json
+DATA/settings.json
+DATA/activity_log.csv
+DATA/device_token.json
+DATA/history/
+DATA/*_backup_*.csv
+DATA/*.docx
+models/*_backup*.joblib
+
+# Duplicate Packs & Legacy Copies
+SmartBreak_V3_SharePack/
+sketch_nov2a/
+
+# Excluded Assets, Old READMEs, Posters, Scripts & Docs (per upload policy)
+README_VI.md
+WEB/fonts/
+WEB/logo.png
+WEB/logo.webp
+poster_assets/
+SmartBreak_Poster_V3.*
+SmartBreak_Poster_V3_*
+SmartBreak_V3_Poster_*
+SmartBreak_V3_Deep_Code_Explainer.*
+SmartBreak_V3_Hardware_Guide_And_Examiner_QA_EN.pdf
+SmartBreak_V3_Cam_Nang_Thanh_Vien_Va_Phan_Bien.md
+SmartBreak_V3_*_Script.*
+SmartBreak_V3_Web_Overview_90s.*
+full SmartBreak.pdf
+Tai_Lieu_Mo_Hinh_*
+
+# Keep only final V4 3D print files in SmartBreak_3DPrint/
+SmartBreak_3DPrint/*
+!SmartBreak_3DPrint/SmartBreak_Body_V4.stl
+!SmartBreak_3DPrint/SmartBreak_Lid_V4.stl
+!SmartBreak_3DPrint/README_IN_3D_V4.txt
+
+# Audio temporary files / cache
+*.wav
+*.mp3
+!WEB/assets/sounds/*.mp3
+!WEB/assets/sounds/*.wav

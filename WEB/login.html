@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập tài khoản: SmartBreak</title>
+  <link rel="icon" type="image/webp" href="/static/logo.webp?v=4.0">
+  <link rel="stylesheet" href="/static/fonts.css?v=1.0">
+  <link rel="stylesheet" href="/static/auth.css?v=1.4">
+</head>
+<body>
+  <a class="skip-link" href="#authMain" data-i18n="skipToForm">Chuyển tới biểu mẫu đăng nhập</a>
+
+  <div class="auth-page">
+    <!-- Left Ergonomic Wellness Brand Panel -->
+    <aside class="brand-panel" aria-label="Giới thiệu SmartBreak">
+      <div class="brand-top">
+        <a class="brand-identity" href="/login" aria-label="SmartBreak">
+          <span class="brand-logo-stage">
+            <img src="/static/logo.webp?v=4.0" class="brand-logo" width="184" height="138" alt="Logo SmartBreak" fetchpriority="high">
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-name">SmartBreak</span>
+            <span class="brand-sub" data-i18n="brandTagline">Trợ lý Tư thế &amp; Nghỉ ngơi</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="brand-hero">
+        <h2 class="brand-headline" data-i18n="brandHeadline">Chăm sóc cột sống từ từng nhịp nghỉ đúng lúc.</h2>
+        <p class="brand-lead" data-i18n="brandLead">
+          Đăng nhập tài khoản cá nhân để lưu riêng ngưỡng nhắc nhở, chế độ làm việc và cấu hình giao diện theo thói quen của bạn.
+        </p>
+
+        <div class="rhythm-stage" id="rhythmStage">
+          <div class="breath-orb-wrap" aria-hidden="true">
+            <span class="breath-ring-outer"></span>
+            <span class="breath-ring-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </span>
+          </div>
+          <div class="rhythm-copy">
+            <strong data-i18n="rhythmTitle">Nhịp nghỉ công thái học</strong>
+            <span data-i18n="rhythmDesc">Tự động theo dõi thời gian ngồi liên tục và đếm bước giải lao qua cảm biến đeo ESP32.</span>
+          </div>
+          <button
+            type="button"
+            class="motion-toggle-btn"
+            id="motionToggleBtn"
+            aria-pressed="false"
+            aria-label="Tạm dừng hiệu ứng chuyển động"
+            title="Tạm dừng hiệu ứng chuyển động"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="brand-pillars">
+          <li>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <span data-i18n="pillar1">Mỗi tài khoản lưu riêng ngưỡng nhắc Mức 1, Mức 2, Mức 3 và số bước mục tiêu.</span>
+          </li>
+          <li>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </span>
+            <span data-i18n="pillar2">Nhận diện tư thế Ngồi, Đứng, Đi bộ và Tháo thiết bị trực tiếp trên máy cục bộ.</span>
+          </li>
+          <li>
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <span data-i18n="pillar3">Tài khoản cá nhân tách biệt hoàn toàn với Cổng Quản trị kỹ thuật.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="brand-footer">
+        <span data-i18n="brandFooterNote">SmartBreak V3 · Lưu trữ cục bộ</span>
+        <a href="/admin" class="brand-admin-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="adminPortalLink">Cổng Quản trị</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Auth Form Workspace -->
+    <main class="auth-panel" id="authMain">
+      <div class="auth-container">
+        <div class="auth-utility-bar">
+          <button type="button" class="util-btn" id="themeToggle" aria-label="Chuyển giao diện Sáng hoặc Tối">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span id="themeToggleText">Sáng</span>
+          </button>
+          <button type="button" class="util-btn" id="langToggle" aria-label="Đổi ngôn ngữ Tiếng Việt hoặc English">VI</button>
+        </div>
+
+        <section class="auth-card" aria-labelledby="authHeading">
+          <header class="auth-header">
+            <h1 class="auth-title" id="authHeading" data-i18n="loginTitle">Chào mừng trở lại</h1>
+            <p class="auth-subtitle" id="authSubtitle" data-i18n="loginSubtitle">Đăng nhập vào không gian theo dõi tư thế cá nhân của bạn.</p>
+          </header>
+
+          <!-- Accessible Tab Switcher -->
+          <div class="auth-tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+            <button
+              type="button"
+              class="auth-tab"
+              role="tab"
+              id="tabLogin"
+              aria-selected="true"
+              aria-controls="panelLogin"
+              data-i18n="tabLogin"
+            >Đăng nhập</button>
+            <button
+              type="button"
+              class="auth-tab"
+              role="tab"
+              id="tabRegister"
+              aria-selected="false"
+              aria-controls="panelRegister"
+              tabindex="-1"
+              data-i18n="tabRegister"
+            >Tạo tài khoản</button>
+          </div>
+
+          <!-- Focusable Error Summary -->
+          <div class="error-summary" id="errorSummary" role="alert" tabindex="-1" aria-labelledby="errorSummaryTitle" hidden>
+            <h2 class="error-summary-title" id="errorSummaryTitle" data-i18n="errorSummaryTitle">Vui lòng kiểm tra lại thông tin</h2>
+            <ul class="error-summary-list" id="errorSummaryList"></ul>
+          </div>
+
+          <!-- TAB PANEL 1: LOGIN -->
+          <div id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+            <form id="loginForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="loginIdentifier" data-i18n="loginIdentLabel">Tên đăng nhập hoặc Email</label>
+                <input
+                  type="text"
+                  id="loginIdentifier"
+                  name="identifier"
+                  class="field-input"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="vd: khoavu hoặc ten@email.com"
+                  aria-describedby="loginIdentifierError"
+                  required
+                >
+                <p class="field-error" id="loginIdentifierError" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="loginPassword" data-i18n="passwordLabel">Mật khẩu</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    name="password"
+                    class="field-input has-toggle"
+                    autocomplete="current-password"
+                    placeholder="Nhập mật khẩu của bạn"
+                    aria-describedby="loginPasswordError"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="pw-toggle-btn"
+                    data-toggle-pw="loginPassword"
+                    aria-label="Hiện mật khẩu"
+                    aria-pressed="false"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <p class="field-error" id="loginPasswordError" hidden></p>
+              </div>
+
+              <div class="remember-row">
+                <label class="checkbox-label" for="loginRemember">
+                  <input type="checkbox" id="loginRemember" checked>
+                  <span data-i18n="rememberLabel">Ghi nhớ đăng nhập (30 ngày)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-primary" id="loginSubmitBtn">
+                <span class="btn-spinner" id="loginSpinner" hidden aria-hidden="true"></span>
+                <span id="loginSubmitText" data-i18n="loginCta">Đăng nhập vào SmartBreak</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- TAB PANEL 2: REGISTER -->
+          <div id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+            <form id="registerForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="regDisplayName" data-i18n="displayNameLabel">Họ và tên hiển thị</label>
+                <input
+                  type="text"
+                  id="regDisplayName"
+                  name="display_name"
+                  class="field-input"
+                  autocomplete="name"
+                  placeholder="vd: Vũ Đăng Khoa"
+                  aria-describedby="regDisplayNameError"
+                  required
+                >
+                <p class="field-error" id="regDisplayNameError" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regUsername" data-i18n="usernameLabel">Tên đăng nhập</label>
+                <input
+                  type="text"
+                  id="regUsername"
+                  name="username"
+                  class="field-input"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  placeholder="vd: khoavu"
+                  aria-describedby="regUsernameHint regUsernameError"
+                  required
+                >
+                <p class="field-hint" id="regUsernameHint" data-i18n="usernameHint">3 đến 32 ký tự: chữ cái, số, dấu chấm, gạch dưới hoặc gạch ngang.</p>
+                <p class="field-error" id="regUsernameError" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="regEmail" data-i18n="emailLabel">Email</label>
+                  <span class="field-optional" data-i18n="optionalTag">Không bắt buộc</span>
+                </div>
+                <input
+                  type="email"
+                  id="regEmail"
+                  name="email"
+                  class="field-input"
+                  autocomplete="email"
+                  placeholder="vd: ten@email.com"
+                  aria-describedby="regEmailError"
+                >
+                <p class="field-error" id="regEmailError" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regPassword" data-i18n="passwordLabel">Mật khẩu</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    class="field-input has-toggle"
+                    autocomplete="new-password"
+                    placeholder="Tối thiểu 6 ký tự"
+                    aria-describedby="regPwStrengthLabel regPasswordError"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="pw-toggle-btn"
+                    data-toggle-pw="regPassword"
+                    aria-label="Hiện mật khẩu"
+                    aria-pressed="false"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="pw-strength" aria-live="polite">
+                  <div class="pw-strength-track" aria-hidden="true">
+                    <div class="pw-strength-fill" id="regPwStrengthFill"></div>
+                  </div>
+                  <span class="pw-strength-label" id="regPwStrengthLabel" data-i18n="pwHintDefault">Mật khẩu tối thiểu 6 ký tự.</span>
+                </div>
+                <p class="field-error" id="regPasswordError" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regConfirmPassword" data-i18n="confirmPwLabel">Xác nhận mật khẩu</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="regConfirmPassword"
+                    name="confirm_password"
+                    class="field-input has-toggle"
+                    autocomplete="new-password"
+                    placeholder="Nhập lại mật khẩu"
+                    aria-describedby="regConfirmPasswordError"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="pw-toggle-btn"
+                    data-toggle-pw="regConfirmPassword"
+                    aria-label="Hiện mật khẩu xác nhận"
+                    aria-pressed="false"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <p class="field-error" id="regConfirmPasswordError" hidden></p>
+              </div>
+
+              <button type="submit" class="btn-primary" id="registerSubmitBtn">
+                <span class="btn-spinner" id="registerSpinner" hidden aria-hidden="true"></span>
+                <span id="registerSubmitText" data-i18n="registerCta">Tạo tài khoản &amp; Bắt đầu</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="auth-divider">
+            <span data-i18n="orDivider">hoặc</span>
+          </div>
+
+          <button type="button" class="btn-secondary" id="guestContinueBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span data-i18n="guestBtn">Tiếp tục với chế độ Khách</span>
+          </button>
+
+          <div class="auth-bottom-meta mobile-admin-row">
+            <span>SmartBreak V3</span>
+            <a href="/admin">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span data-i18n="adminPortalLink">Cổng Quản trị</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/auth.js?v=1.1" defer></script>
+</body>
+</html>
