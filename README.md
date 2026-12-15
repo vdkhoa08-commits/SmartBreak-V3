@@ -216,21 +216,6 @@ SmartBreak_Web_V3/
 
 ---
 
-## Team & Academic Attribution
-
-Developed for **Introduction to Engineering — Engineering Day Exhibition** at **Ho Chi Minh City University of Technology (HCMUT), VNU-HCM**.
-
-- **Instructor:** Lê Nhật Tân
-- **Team Members:**
-  1. Trương Ngọc Minh Tú *(Team Leader)*
-  2. Nguyễn Đăng Huy
-  3. Phạm Nguyễn Quốc Trung
-  4. Nguyễn Gia Huy
-  5. Vũ Đăng Khoa
-  6. Nguyễn Quỳnh Anh
-
----
-
 ## License
 
 This project is released under the **MIT License**.
